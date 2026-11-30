@@ -77,6 +77,7 @@ Also use these custom ease animation curves instead of the default built in ones
 - Actions that take some time and have multiple steps (working through a list or completing multiple tasks) should have a progress indicator
 - Generally prefer optimistic updating over pessimistic updating
 - When elements need data to display, show loading skeletons that reserve their space so the page doesn't reflow when content appears. When elements depend on separate requests, show error states for those that fail while continuing to display those that succeed.
+- When opening a dialog/modal, make sure it doesn't have jerk-y resizing when opening. If size is known, use a skeleton. Otherwise open to a medium sized loading dialog and then smoothly animate one single resize once size is known
 - Keep cached data displayed while fetching new data in the background (eg. with TanStack Query) to make moving back and forth between pages feel snappy. Use UX judgment to decide whether a small fetching indicator is useful during background refreshes.
 - Prefer showing cohesion / difference through layout, margins and proximity rather than putting borders on everything
 - Disabled buttons should have a hover tooltip explaining why they're disabled
