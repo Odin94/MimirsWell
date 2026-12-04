@@ -6,15 +6,28 @@ disable-model-invocation: true
 
 # Review
 
+Invoking this skill authorizes the main agent to merge the reviewed changes through the repository's normal workflow once required checks and approvals pass. Honor any explicit hold, review-only request, or restriction on the target branch. In AuraFlow, the usual target is `staging`. A production promotion requires its own instruction.
+
+## Review and validate locally
+
 When implementation is done, have a fresh Sol 6.2 High (or later equivalent) subagent independently review the changes against the original prompt, agreed goals, and any later requirements.
 
 Give it access to the diff, relevant code, tests, and repository instructions. Start it without inherited implementation discussion, and do not provide the main agent's implementation rationale or prior conclusions. Ask for actionable findings with concrete evidence and file locations.
 
 In the main thread, validate each finding against the requirements and code. Implement justified fixes, and explain any rejected findings with evidence. Run the checks appropriate to the changes and have the reviewer inspect fixes where needed.
 
-Address PR comments by validating them and implementing justified fixes. Follow the repository's PR and merge workflow and the user's existing authorization (if this is a repo where usually changes are pushed to main rather than going through branches & CI, just validate locally and push to main). 
-If there is a repository, merge when required CI is green and required approvals are satisfied. If CI fails, fix the failure and rerun the relevant checks before merging. Report any unresolved findings or merge blockers. If there is no repository or no CI pipeline, just run tests and validation locally.
+## Open the PR and merge
 
-Follow the deployment triggered by pushing/merging if there is one, and if it breaks in a way that has a straightforward fix, fix it and rerun the deployment with the fix.
+Open the PR once independent review, fixes, and local checks are complete. If a PR already exists, update it. Validate PR comments, implement justified fixes, and rerun the relevant checks on any new commit. If CI fails, fix the cause and rerun the checks.
 
-Open the PR after review/fixup is done checks pass locally
+Read the current PR head, required checks, review discussions, and approvals. When the PR is ready, merge it or submit it to the required merge queue without asking for confirmation again. Confirm the PR actually merged, including after any queue checks. If a conflict or queue failure occurs, address it and recheck readiness.
+
+In T3, when checks, reviews, or the queue are pending, start `watch_pull_request` with `until: "merged"` if no watch is active. If registration reports that the checks already pass, recheck readiness and take the available merge action immediately. On a wake, reread the PR and continue this workflow. Keep the watch active while the merge is pending.
+
+For repositories that normally use direct pushes, validate locally and push to the authorized branch. For local-only work or work outside a repository, finish with local validation.
+
+## Confirm the outcome
+
+After the merge or push, follow any deployment it triggered. If the deployment fails and the fix is straightforward, apply the fix and follow the new deployment.
+
+Close out after confirming the merge or push and any resulting deployment. For local-only work, report the validation. If work cannot proceed, report the specific blocker or explicit hold and any unresolved findings. A PR awaiting CI or sitting in the merge queue is an in-progress update.
