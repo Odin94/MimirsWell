@@ -10,7 +10,7 @@ Invoking this skill authorizes the main agent to merge the reviewed changes thro
 
 ## Review and validate locally
 
-When implementation is done, have a fresh Sol 6.2 High (or later equivalent) subagent independently review the changes against the original prompt, agreed goals, and any later requirements.
+When implementation is done, have a fresh Sol 6.1 High (or later equivalent) subagent independently review the changes against the original prompt, agreed goals, and any later requirements.
 
 Give it access to the diff, relevant code, tests, and repository instructions. Start it without inherited implementation discussion, and do not provide the main agent's implementation rationale or prior conclusions. Ask for actionable findings with concrete evidence and file locations.
 
