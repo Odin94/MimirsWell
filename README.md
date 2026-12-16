@@ -10,6 +10,7 @@ A personal collection of self-written skills for Codex and Claude Code.
 ├── scripts/               Skill-linking helpers
 └── skills/
     └── engineering/
+        ├── babysit/
         ├── be-stack/
         ├── bugfix/
         ├── code-design/
@@ -21,8 +22,9 @@ A personal collection of self-written skills for Codex and Claude Code.
         └── trusted-ai-people/
 ```
 
-The `design` skill can activate automatically when making UI design changes or building frontends that involve visual design. All other skills are manual-only. To invoke any skill explicitly, prefix its name with `$` in Codex or `/` in Claude Code, as in `$trusted-ai-people` or `/trusted-ai-people`.
+Say “babysit this PR” or simply “babysit” to activate `babysit` for the current work. The `design` skill can activate automatically when making UI design changes or building frontends that involve visual design. All other skills are manual-only. To invoke any skill explicitly, prefix its name with `$` in Codex or `/` in Claude Code, as in `$trusted-ai-people` or `/trusted-ai-people`.
 
+- **Babysit** follows a PR through local checks, CI, and review, merges it when green unless told otherwise, and watches any resulting deployment.
 - **Bugfix:** Gather evidence, reproduce a bug locally, identify its root cause, implement and independently review a fix, validate it, open a PR, and update its ticket when accessible.
 - **Loop:** Implement, verify, and resolve material findings in a bounded subagent review.
 - **Odyssey:** Plan large changes through code-informed questions, a shared goal and glossary, and ordered task files that track progress across fresh implementation threads.

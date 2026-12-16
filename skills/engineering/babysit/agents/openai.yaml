@@ -1,0 +1,7 @@
+interface:
+  display_name: "Babysit"
+  short_description: "Follow a PR through CI, review, merge, and deployment"
+  default_prompt: "Use $babysit to watch this PR, address CI and review feedback, merge when green, and watch the deployment."
+
+policy:
+  allow_implicit_invocation: true
