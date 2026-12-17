@@ -22,7 +22,9 @@ Open the PR once independent review, fixes, and local checks are complete. If a 
 
 Read the current PR head, required checks, review discussions, and approvals. When the PR is ready, merge it or submit it to the required merge queue without asking for confirmation again. Confirm the PR actually merged, including after any queue checks. If a conflict or queue failure occurs, address it and recheck readiness.
 
-In T3, when checks, reviews, or the queue are pending, start `watch_pull_request` with `until: "merged"` if no watch is active. If registration reports that the checks already pass, recheck readiness and take the available merge action immediately. On a wake, reread the PR and continue this workflow. Keep the watch active while the merge is pending.
+In T3, when checks, reviews, or the queue are pending and no watch is active, call `watch_pull_request` with the full PR URL from creation or lookup in `url` and `until: "merged"`. If you only have a number, resolve it in the target repository first. A number alone cannot identify the PR.
+
+If registration reports that the checks already pass, recheck readiness and take the available merge action immediately. On a wake, reread the PR and continue this workflow. Keep the watch active while the merge is pending.
 
 For repositories that normally use direct pushes, validate locally and push to the authorized branch. For local-only work or work outside a repository, finish with local validation.
 
